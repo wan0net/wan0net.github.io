@@ -5,7 +5,8 @@ wan0.net
 <a href=/stack/>stack</a>
 <a href=/projects/>projects</a>
 <a href=/posts/ class=active>blog</a>
-<a href=/categories/>categories</a></nav><button class=theme-toggle id=themeBtn onclick=toggleTheme() aria-label="Toggle theme"></button></header><main class=main><article class=article><div class=article-header><h1 class=article-title>homelab part x: secrets management</h1><div class=article-meta><span>13 January 2024</span>
+<a href=/categories/>categories</a>
+<a href=/bfaas/>comics</a></nav><button class=theme-toggle id=themeBtn onclick=toggleTheme() aria-label="Toggle theme"></button></header><main class=main><article class=article><div class=article-header><h1 class=article-title>homelab part x: secrets management</h1><div class=article-meta><span>13 January 2024</span>
 <span>&#183; 5 min read</span>
 <span>&#183; Iain Dickson</span></div></div><img src=/posts/homelab-secrets/img-8696b2ece752.png alt class=article-cover><div class=content><p>This is being written as the first post for the homelab series. In this, I describe the creation of my docker-compose files, and the management of secrets within this.</p><p>Lets take <a href=https://www.portainer.io/>Portainer</a> as an example. You can get this going with a fairly simple <code>docker-compose.yml</code> file.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-docker data-lang=docker><span class=line><span class=cl>version: <span class=s2>&#34;3.7&#34;</span><span class=err>
 </span></span></span><span class=line><span class=cl><span class=err></span>services:<span class=err>
