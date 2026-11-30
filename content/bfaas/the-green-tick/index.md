@@ -8,5 +8,3 @@ panels:
   - Iain leans forward. “Where did the tick come from?” Ody replies, “I made it green.”
   - Iain rests his head on the keyboard. “Is that the only evidence?” Ody replies, “The spreadsheet never lies”.
 ---
-
-A green tick tells you what someone entered in a spreadsheet. The interesting bit is what they checked before they entered it.
