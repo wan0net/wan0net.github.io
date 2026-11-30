@@ -3,6 +3,7 @@
   <header class="comic-series-header">
     <h1 class="article-title">{{ .Title }}</h1>
     <div class="content">{{ .Content }}</div>
+    {{ with .OutputFormats.Get "RSS" }}<a class="view-all" href="{{ .RelPermalink }}">Subscribe via RSS</a>{{ end }}
   </header>
   {{ with .RegularPages.ByWeight }}
     {{ partial "comic-episode.html" (dict "episode" (index . (sub (len .) 1)) "episodes" . "heading" "h2") }}
@@ -12,7 +13,6 @@
         <a href="{{ .RelPermalink }}" class="post-card">
           <div class="post-card-body">
             <div class="post-card-title">{{ .Title }}</div>
-            <div class="post-card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></div>
           </div>
         </a>
       {{ end }}

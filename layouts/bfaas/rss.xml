@@ -1,0 +1,29 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Description }}</description>
+    <language>{{ .Site.Language.Lang }}</language>
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    {{ range .RegularPages.ByWeight.Reverse }}
+      {{ $episode := . }}
+      <item>
+        <title>{{ .Title }}</title>
+        <link>{{ .Permalink }}</link>
+        <guid isPermaLink="true">{{ .Permalink }}</guid>
+        <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+        <description>
+          {{- with .Resources.GetMatch "strip.webp" }}
+            {{- printf "<p><a href=%q><img src=%q alt=%q></a></p>" $episode.Permalink .Permalink (printf "%s comic strip. Transcript follows." $episode.Title) -}}
+          {{- end }}
+          {{- with .Params.panels }}
+            {{- "<ol>" -}}
+            {{- range . }}{{ printf "<li>%s</li>" (. | htmlEscape) }}{{ end -}}
+            {{- "</ol>" -}}
+          {{- end -}}
+        </description>
+      </item>
+    {{ end }}
+  </channel>
+</rss>

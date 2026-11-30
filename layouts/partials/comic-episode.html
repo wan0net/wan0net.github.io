@@ -9,7 +9,6 @@
     {{ else }}
       <h2 class="article-title"><a href="{{ $episode.RelPermalink }}">{{ $episode.Title }}</a></h2>
     {{ end }}
-    <p class="comic-date"><time datetime="{{ $episode.Date.Format "2006-01-02" }}">{{ $episode.Date.Format "2 January 2006" }}</time></p>
   </header>
   {{ with $episode.Resources.GetMatch "strip.webp" }}
     {{ $strip := . }}

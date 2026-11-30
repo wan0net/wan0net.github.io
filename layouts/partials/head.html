@@ -17,5 +17,7 @@
   </script>
   {{ if .IsHome }}
   <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | absURL }}">
+  {{ else if eq .Section "bfaas" }}
+    {{ with .CurrentSection.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="BFaaS" href="{{ .Permalink }}">{{ end }}
   {{ end }}
 </head>
