@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="comic-series">
+  <a class="comic-series-link" href="{{ .CurrentSection.RelPermalink }}">BFaaS · Best Friend as a Service</a>
+  {{ partial "comic-episode.html" (dict "episode" . "episodes" .CurrentSection.RegularPages.ByWeight "heading" "h1") }}
+</div>
+{{ end }}

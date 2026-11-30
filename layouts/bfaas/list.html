@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="comic-series">
+  <header class="comic-series-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <div class="content">{{ .Content }}</div>
+  </header>
+  {{ with .RegularPages.ByWeight }}
+    {{ partial "comic-episode.html" (dict "episode" (index . (sub (len .) 1)) "episodes" . "heading" "h2") }}
+    <section id="archive" class="comic-reading" aria-labelledby="archive-title">
+      <h2 id="archive-title">Strip archive</h2>
+      {{ range .Reverse }}
+        <a href="{{ .RelPermalink }}" class="post-card">
+          <div class="post-card-body">
+            <div class="post-card-title">{{ .Title }}</div>
+            <div class="post-card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></div>
+          </div>
+        </a>
+      {{ end }}
+    </section>
+  {{ end }}
+</section>
+{{ end }}

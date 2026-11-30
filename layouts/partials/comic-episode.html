@@ -1,0 +1,65 @@
+{{ $episode := .episode }}
+{{ $heading := .heading }}
+{{ $episodes := .episodes }}
+{{ $archive := printf "%s#archive" $episode.CurrentSection.RelPermalink }}
+<article>
+  <header class="comic-episode-header">
+    {{ if eq $heading "h1" }}
+      <h1 class="article-title">{{ $episode.Title }}</h1>
+    {{ else }}
+      <h2 class="article-title"><a href="{{ $episode.RelPermalink }}">{{ $episode.Title }}</a></h2>
+    {{ end }}
+    <p class="comic-date"><time datetime="{{ $episode.Date.Format "2006-01-02" }}">{{ $episode.Date.Format "2 January 2006" }}</time></p>
+  </header>
+  {{ with $episode.Resources.GetMatch "strip.webp" }}
+    {{ $strip := . }}
+    {{ $panels := $episode.Params.panels }}
+    {{ $anchors := slice }}
+    {{ if eq (len $panels) 2 }}
+      {{ $anchors = slice "Left" "Right" }}
+    {{ else if eq (len $panels) 3 }}
+      {{ $anchors = slice "Left" "Center" "Right" }}
+    {{ end }}
+    <figure class="comic-art{{ if $anchors }} comic-art-stacks{{ end }}">
+      <img class="comic-wide" src="{{ $strip.RelPermalink }}" width="{{ $strip.Width }}" height="{{ $strip.Height }}" alt="{{ $episode.Title }} comic strip. Transcript below.">
+      {{ with $anchors }}
+        <div class="comic-stacked" aria-hidden="true">
+          {{ $width := div $strip.Width (len .) }}
+          {{ range . }}
+            {{ $panel := $strip.Crop (printf "%dx%d %s webp q90" $width $strip.Height .) }}
+            <img src="{{ $panel.RelPermalink }}" width="{{ $panel.Width }}" height="{{ $panel.Height }}" alt="">
+          {{ end }}
+        </div>
+      {{ end }}
+    </figure>
+    <details class="comic-transcript comic-reading">
+      <summary>Transcript</summary>
+      <ol>
+        {{ range $panels }}<li>{{ . }}</li>{{ end }}
+      </ol>
+    </details>
+  {{ end }}
+  {{ range $index, $page := $episodes }}
+    {{ if eq $page.RelPermalink $episode.RelPermalink }}
+      <nav class="comic-nav" aria-label="Comic navigation">
+        {{ if gt $index 0 }}
+          {{ with index $episodes (sub $index 1) }}<a rel="prev" href="{{ .RelPermalink }}" aria-label="Previous strip: {{ .Title }}">Previous</a>{{ end }}
+        {{ else }}
+          <span aria-disabled="true">Previous</span>
+        {{ end }}
+        <a href="{{ $archive }}">Archive</a>
+        {{ if lt (add $index 1) (len $episodes) }}
+          {{ with index $episodes (add $index 1) }}<a rel="next" href="{{ .RelPermalink }}" aria-label="Next strip: {{ .Title }}">Next</a>{{ end }}
+        {{ else }}
+          <span aria-disabled="true">Next</span>
+        {{ end }}
+      </nav>
+    {{ end }}
+  {{ end }}
+  {{ with $episode.Content }}
+    <section class="comic-reading content comic-commentary" aria-labelledby="commentary-title">
+      <h2 id="commentary-title">Commentary</h2>
+      {{ . }}
+    </section>
+  {{ end }}
+</article>
