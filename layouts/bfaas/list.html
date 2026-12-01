@@ -5,18 +5,27 @@
     <div class="content">{{ .Content }}</div>
     {{ with .OutputFormats.Get "RSS" }}<a class="view-all" href="{{ .RelPermalink }}">Subscribe via RSS</a>{{ end }}
   </header>
-  {{ with .RegularPages.ByWeight }}
-    {{ partial "comic-episode.html" (dict "episode" (index . (sub (len .) 1)) "episodes" . "heading" "h2") }}
-    <section id="archive" class="comic-reading" aria-labelledby="archive-title">
-      <h2 id="archive-title">Strip archive</h2>
-      {{ range .Reverse }}
-        <a href="{{ .RelPermalink }}" class="post-card">
-          <div class="post-card-body">
-            <div class="post-card-title">{{ .Title }}</div>
-          </div>
-        </a>
-      {{ end }}
-    </section>
-  {{ end }}
+  {{ $pager := .Paginate .RegularPages.ByWeight.Reverse 10 }}
+  <section id="archive" class="comic-archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">Strip archive</h2>
+    {{ range $pager.Pages }}
+      {{ partial "comic-episode.html" (dict "episode" . "heading" "h3") }}
+    {{ end }}
+    {{ if gt $pager.TotalPages 1 }}
+      <nav class="comic-nav comic-pagination" aria-label="Archive pagination">
+        {{ with $pager.Prev }}
+          <a rel="prev" href="{{ .URL }}#archive">Newer</a>
+        {{ else }}
+          <span aria-disabled="true">Newer</span>
+        {{ end }}
+        <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+        {{ with $pager.Next }}
+          <a rel="next" href="{{ .URL }}#archive">Older</a>
+        {{ else }}
+          <span aria-disabled="true">Older</span>
+        {{ end }}
+      </nav>
+    {{ end }}
+  </section>
 </section>
 {{ end }}

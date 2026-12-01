@@ -7,7 +7,7 @@
     {{ if eq $heading "h1" }}
       <h1 class="article-title">{{ $episode.Title }}</h1>
     {{ else }}
-      <h2 class="article-title"><a href="{{ $episode.RelPermalink }}">{{ $episode.Title }}</a></h2>
+      <h3 class="article-title"><a href="{{ $episode.RelPermalink }}">{{ $episode.Title }}</a></h3>
     {{ end }}
   </header>
   {{ with $episode.Resources.GetMatch "strip.webp" }}
@@ -55,9 +55,11 @@
       </nav>
     {{ end }}
   {{ end }}
+  {{ $commentaryID := "commentary-title" }}
+  {{ if ne $heading "h1" }}{{ $commentaryID = printf "commentary-%s" ($episode.RelPermalink | anchorize) }}{{ end }}
   {{ with $episode.Content }}
-    <section class="comic-reading content comic-commentary" aria-labelledby="commentary-title">
-      <h2 id="commentary-title">Commentary</h2>
+    <section class="comic-reading content comic-commentary" aria-labelledby="{{ $commentaryID }}">
+      {{ if eq $heading "h1" }}<h2 id="{{ $commentaryID }}">Commentary</h2>{{ else }}<h4 id="{{ $commentaryID }}">Commentary</h4>{{ end }}
       {{ . }}
     </section>
   {{ end }}

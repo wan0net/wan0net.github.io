@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   {{ $css := resources.Get "css/main.css" | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ if and (eq .Section "bfaas") .IsSection }}
+    {{ $archiveCSS := resources.Get "css/comic-archive.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $archiveCSS.RelPermalink }}" integrity="{{ $archiveCSS.Data.Integrity }}">
+  {{ end }}
   <script>
     const t = localStorage.getItem('theme');
     document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
