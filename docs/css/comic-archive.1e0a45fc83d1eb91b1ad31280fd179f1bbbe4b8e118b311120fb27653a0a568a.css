@@ -1,0 +1,11 @@
+.comic-archive > article + article {
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+  padding-top: 24px;
+}
+
+.comic-pagination {
+  max-width: 320px;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
